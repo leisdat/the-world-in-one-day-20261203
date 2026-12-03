@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Thursday 3 December 2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1024px; height:1024px; overflow:hidden; }
+  body {
+    background:#f6f1e3; color:#191919;
+    font-family: Arial, Helvetica, "DejaVu Sans", sans-serif;
+    padding: 5px 14px 4px 14px;
+  }
+  .serif { font-family: Georgia, "Times New Roman", "DejaVu Serif", serif; }
+
+  /* navy top bar */
+  .bar {
+    background:#1c2b4a; color:#f6f1e3; display:flex; align-items:center;
+    padding:3px 12px; border-radius:2px;
+  }
+  .bar .brand { font-family: Georgia, "DejaVu Serif", serif; font-weight:bold; font-size:16px; letter-spacing:2.5px; white-space:nowrap; }
+  .bar .stats { margin-left:auto; font-size:10.5px; letter-spacing:1.1px; text-align:right; line-height:1.25; }
+  .bar .stats b { color:#f0b429; font-size:12.5px; }
+
+  /* date headline */
+  h1.date {
+    font-family: Georgia, "DejaVu Serif", serif; font-weight:bold;
+    font-size:30px; letter-spacing:.2px; margin-top:1px; line-height:1.02;
+  }
+  .subhead {
+    font-family: Georgia, "DejaVu Serif", serif; font-style:italic; color:#a52a12;
+    font-size:14px; margin-top:2px;
+  }
+
+  /* big-number strip */
+  .statstrip { display:flex; gap:6px; margin-top:4px; }
+  .stat {
+    flex:1; border:1.4px solid #191919; background:#fbf8ef; text-align:center;
+    padding:1px 2px 1px 2px;
+  }
+  .stat .n { font-family: Georgia, "DejaVu Serif", serif; font-weight:bold; font-size:17px; line-height:1; color:#1c2b4a; }
+  .stat .n.red { color:#a52a12; }
+  .stat .l { font-size:8.2px; letter-spacing:.6px; margin-top:2px; color:#333; text-transform:uppercase; }
+
+  /* UTC timeline */
+  .timeline {
+    border-top:2.2px solid #191919; border-bottom:1px solid #191919;
+    margin-top:4px; padding:1px 2px 2px 2px; font-size:10px; white-space:nowrap;
+  }
+  .timeline .lab { font-weight:bold; letter-spacing:1.2px; font-size:10px; margin-right:8px; }
+  .timeline .t { color:#a52a12; font-weight:bold; }
+  .timeline .ev { margin-right:13px; }
+
+  /* lead + map row */
+  .mainrow { display:flex; gap:12px; margin-top:2px; }
+  .lead { width:520px; border:1.6px solid #191919; padding:5px 11px 4px 11px; background:#fbf8ef; }
+  .mapbox { flex:1; border:1.6px solid #191919; padding:4px 10px 3px 10px; background:#fbf8ef; }
+  .secttl { font-weight:bold; font-size:11px; letter-spacing:1.6px; }
+  .secttl .hint { font-weight:normal; letter-spacing:.2px; color:#555; font-size:10px; }
+
+  .kicker { color:#a52a12; font-size:9px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; }
+  .lead h2 { font-family: Georgia, "DejaVu Serif", serif; font-size:20px; line-height:1.08; margin:2px 0 3px 0; }
+  .lead p { font-size:10.8px; line-height:1.22; }
+  .lead p b, .card p b { color:#a52a12; }
+  .srcline { color:#666; font-size:9px; margin-top:3px; letter-spacing:.2px; }
+
+  .tag {
+    display:inline-block; font-size:8.5px; font-weight:bold; letter-spacing:1px;
+    padding:1.5px 6px; border-radius:2px; color:#fff; vertical-align:1px;
+  }
+  .tag.off { background:#2e7d46; } .tag.con { background:#20518f; }
+  .tag.rep { background:#c07f13; } .tag.cla { background:#a52a12; }
+  .tag.topic { background:#1c2b4a; float:right; }
+
+  /* map */
+  #mapwrap { position:relative; margin-top:2px; }
+  #map { display:block; }
+  .pin {
+    position:absolute; width:15px; height:15px; border-radius:50%;
+    background:#191919; color:#f6f1e3; font-size:9.5px; font-weight:bold;
+    text-align:center; line-height:15px; transform:translate(-50%,-50%);
+    border:1.4px solid #f6f1e3;
+  }
+  .pin.hot { background:#a52a12; }
+  .maplegend { font-size:9.3px; color:#333; margin-top:2px; line-height:1.45; }
+  .maplegend b { color:#191919; }
+
+  /* story cards */
+  .grid { display:grid; grid-template-columns:repeat(5, 1fr); gap:3px; margin-top:2px; }
+  .card { border:1.3px solid #191919; background:#fbf8ef; padding:2.5px 7px 2.5px 7px; height:152px; overflow:hidden; }
+  .card.wide { grid-column: span 2; }
+  .card .num {
+    display:inline-block; width:16px; height:16px; border-radius:50%; background:#191919; color:#f6f1e3;
+    font-size:10.5px; font-weight:bold; text-align:center; line-height:16px; margin-right:4px; vertical-align:-2px;
+  }
+  .card svg { display:block; margin:2px 0 1px 0; }
+  .card h3 { font-family: Georgia, "DejaVu Serif", serif; font-size:12.5px; line-height:1.12; margin:2px 0 2px 0; }
+  .card p { font-size:9.4px; line-height:1.24; }
+  .card .srcline { margin-top:1px; }
+
+  /* also list */
+  .also { margin-top:3px; border-top:2.2px solid #191919; padding-top:2px; }
+  .also .secttl { margin-bottom:2px; }
+  .also .cols { display:flex; gap:12px; }
+  .also .col { flex:1; }
+  .also .it { font-size:8.1px; line-height:1.0; margin-bottom:0; }
+  .also .it b.n { color:#a52a12; margin-right:3px; }
+  .also .it .src { color:#777; }
+
+  /* date check + footer */
+  .datecheck {
+    border:1.6px solid #a52a12; color:#6d1c0b; margin-top:2px; padding:1.5px 9px;
+    font-size:9.1px; line-height:1.2; background:#faf3e3;
+  }
+  .datecheck b { letter-spacing:1.2px; font-size:10px; }
+  .footer {
+    border-top:1px solid #191919; margin-top:2px; padding-top:1.5px;
+    font-size:9.3px; color:#444; display:flex; gap:14px; white-space:nowrap;
+  }
+  .footer .lg b { color:#191919; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="brand">THE WORLD IN ONE DAY</div>
+  <div class="stats"><b>58 STORIES</b> · <b>13 REGIONS</b> · <b>15 DRAWN SCENES</b><br>ALL HAPPENED OR FIRST REPORTED ON THU 3 DEC 2026</div>
+</div>
+
+<h1 class="date">Thursday 3 December 2026</h1>
+<div class="subhead">Bitcoin crashes to a two-year low, a Kyiv mall is hit, Nepal declares 3,915 flood missing dead — and November tops 2°C</div>
+
+<div class="statstrip">
+  <div class="stat"><div class="n red">−13%</div><div class="l">Bitcoin's intraday plunge</div></div>
+  <div class="stat"><div class="n red">$50,862</div><div class="l">Bitcoin's two-year low</div></div>
+  <div class="stat"><div class="n red">4</div><div class="l">Killed at Kyiv's Oasis mall</div></div>
+  <div class="stat"><div class="n">3,915</div><div class="l">Nepal flood missing declared dead</div></div>
+  <div class="stat"><div class="n red">2.05°C</div><div class="l">November above pre-industrial</div></div>
+  <div class="stat"><div class="n">20,000+</div><div class="l">Gaza tents flooded out</div></div>
+</div>
+
+<div class="timeline">
+  <span class="lab">THURSDAY IN UTC</span>
+  <span class="ev"><span class="t">02:57</span> Easter Island M5.6</span>
+  <span class="ev"><span class="t">04:01</span> Kumamoto M4.5</span>
+  <span class="ev"><span class="t">09:43</span> UK ransom ban</span>
+  <span class="ev"><span class="t">≈15:00</span> Huang testifies</span>
+  <span class="ev"><span class="t">20:00</span> Spurs–Fulham KO</span>
+  <span class="ev"><span class="t">20:05</span> LA quake M4.0</span>
+  <span class="ev"><span class="t">21:00</span> US close</span>
+</div>
+
+<div class="mainrow">
+  <div class="lead">
+    <span class="tag con">CONFIRMED</span> <span class="tag topic">MARKETS · CRYPTO</span>
+    <svg width="494" height="42" viewBox="0 0 494 50">
+      <rect width="494" height="50" fill="#e9e2cd"/>
+      <text x="6" y="10" font-family="Arial" font-size="9.5" font-weight="bold" fill="#191919" letter-spacing="1">BITCOIN, 3 DEC — FROM ≈$60,000 TO A TWO-YEAR LOW</text>
+      <polyline points="10,18 120,20 210,26 300,38 390,33 484,30" stroke="#a52a12" stroke-width="2.6" fill="none"/>
+      <circle cx="300" cy="38" r="3.4" fill="#a52a12"/>
+      <circle cx="10" cy="18" r="3" fill="#1c2b4a"/>
+      <circle cx="484" cy="30" r="3" fill="#1c2b4a"/>
+      <text x="288" y="48" font-family="Arial" font-size="8.5" font-weight="bold" fill="#a52a12">$50,862 LOW</text>
+      <text x="430" y="48" font-family="Arial" font-size="8.5" font-weight="bold" fill="#1c2b4a">≈$52,100 CLOSE</text>
+    </svg>
+    <div class="kicker" style="margin-top:2px;">New York · Global markets · story 1 of 58</div>
+    <h2>Bitcoin crashes below $52,000 on encryption scare</h2>
+    <p>Bitcoin plunged as much as <b>13%</b> to <b>$50,862</b> — its lowest since August 2024 — after the NSA and eight big tech firms urged an urgent switch to post-quantum encryption, warning AI could break today's cryptography. Crypto's market value fell below <b>$2 trillion</b>. US stocks fell sharply at the open (S&amp;P <b>−0.7%</b>, Dow <b>−460</b>) then steadied to end little changed.</p>
+    <div class="srcline">Thu · Reuters · Bloomberg · Investopedia — Strategy −15%, Coinbase −10%</div>
+  </div>
+
+  <div class="mapbox">
+    <div class="secttl">WHERE IT HAPPENED <span class="hint">— pins = picture numbers</span></div>
+    <div id="mapwrap"><canvas id="map" width="440" height="140"></canvas></div>
+    <div class="maplegend"><b>1</b> New York · <b>2</b> Kyiv · <b>3</b> Nepal · <b>4</b> Geneva · <b>5</b> Hormuz · <b>6</b> Jerusalem · <b>7</b> Gaza · <b>8</b> Washington · <b>9</b> Oslo · <b>10</b> Kumamoto · <b>11</b> London · <b>12</b> Los Angeles · <b>13</b> Stockholm · <b>14</b> London · <b>15</b> New Delhi</div>
+  </div>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <span class="num">2</span><span class="tag con">CONFIRMED</span><span class="tag topic">MALL HIT</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#e9e2cd"/><rect x="30" y="16" width="60" height="22" fill="#9aa5b1"/><rect x="36" y="21" width="10" height="8" fill="#fbf8ef"/><rect x="52" y="21" width="10" height="8" fill="#fbf8ef"/><rect x="68" y="21" width="10" height="8" fill="#fbf8ef"/><rect x="100" y="22" width="48" height="16" fill="#7d8894"/><polygon points="60,4 66,12 74,8 70,16 78,14 66,22 62,14" fill="#a52a12"/><polygon points="96,6 100,12 106,9 103,15 109,13 100,19 97,13" fill="#c07f13"/><path d="M40 16 q6 -8 12 0 M96 22 q6 -8 12 0" stroke="#666" stroke-width="1.6" fill="none"/><rect x="0" y="38" width="178" height="4" fill="#8a7a5f"/></svg>
+    <div class="kicker">E. Europe · Kyiv, Ukraine</div>
+    <h3>Russian strike hits Kyiv mall roof; 4 dead</h3>
+    <p>A strike hits the Oasis mall roof in Obolon: <b>4</b> dead, <b>12</b> hurt; a 5th civilian dies elsewhere in Kyiv.</p>
+    <div class="srcline">Thu morning · AP · Reuters · Klitschko</div>
+  </div>
+
+  <div class="card">
+    <span class="num">3</span><span class="tag con">CONFIRMED</span><span class="tag topic">DECLARED</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#dcebf2"/><polygon points="10,30 40,8 70,30" fill="#8a7a5f"/><polygon points="34,14 40,8 46,14 43,17 40,13 37,17" fill="#fbf8ef"/><polygon points="90,30 120,6 150,30" fill="#7d8894"/><polygon points="114,12 120,6 126,12 123,15 120,11 117,15" fill="#fbf8ef"/><path d="M0 34 q11 -4 22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0" stroke="#4d84a6" stroke-width="2.4" fill="none"/><rect x="150" y="24" width="20" height="10" fill="#b08954"/></svg>
+    <div class="kicker">S. Asia · Kathmandu, Nepal</div>
+    <h3>Nepal declares 3,915 flood missing dead</h3>
+    <p>Nepal declares the <b>3,915</b> missing since the 26 Aug flood dead — <b>623</b> of them foreigners from 19 countries.</p>
+    <div class="srcline">Thu · NDRRMA via AFP · The Hindu</div>
+  </div>
+
+  <div class="card">
+    <span class="num">4</span><span class="tag off">OFFICIAL</span><span class="tag topic">2.05°C</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#e9e2cd"/><circle cx="62" cy="21" r="15" fill="#4d84a6"/><path d="M50 16 q12 -7 24 0 M50 26 q12 7 24 0" stroke="#dcebf2" stroke-width="1.6" fill="none"/><rect x="112" y="6" width="7" height="24" rx="3" fill="#fbf8ef" stroke="#a52a12" stroke-width="1.4"/><circle cx="115.5" cy="32" r="6" fill="#a52a12"/><rect x="114" y="12" width="3" height="16" fill="#a52a12"/><text x="140" y="26" font-family="Arial" font-size="13" font-weight="bold" fill="#a52a12">2.05°</text><path d="M148 34 h24" stroke="#a52a12" stroke-width="2"/></svg>
+    <div class="kicker">Global · Climate</div>
+    <h3>November first month past 2°C</h3>
+    <p>November 2026 is the first month ever over <b>2°C</b> above pre-industrial — <b>2.05°C</b>. WMO: the strongest El Niño since <b>1950</b>.</p>
+    <div class="srcline">Thu · Copernicus · WMO via BBC</div>
+  </div>
+
+  <div class="card">
+    <span class="num">5</span><span class="tag cla">CLAIM</span><span class="tag topic">MINES</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#dcebf2"/><path d="M0 34 q11 -5 22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0" stroke="#4d84a6" stroke-width="2.4" fill="none"/><polygon points="52,26 126,26 118,34 60,34" fill="#7d8894"/><rect x="62" y="21" width="54" height="5" fill="#a52a12"/><rect x="98" y="13" width="12" height="8" fill="#fbf8ef" stroke="#7d8894"/><circle cx="26" cy="24" r="6" fill="#333"/><path d="M26 15 v4 M26 29 v4 M17 24 h4 M31 24 h4 M20 18 l3 3 M32 18 l-3 3" stroke="#333" stroke-width="1.6"/><circle cx="152" cy="22" r="6" fill="#333"/><path d="M152 13 v4 M152 27 v4 M143 22 h4 M157 22 h4 M146 16 l3 3 M158 16 l-3 3" stroke="#333" stroke-width="1.6"/></svg>
+    <div class="kicker">The Gulf · Strait of Hormuz</div>
+    <h3>IRGC: tanker 'hit a mine' off Hormuz</h3>
+    <p>IRGC says a tanker hit a mine off Hormuz — unnamed, unverified. Houthi debris injures <b>4</b> in Riyadh.</p>
+    <div class="srcline">Thu · IRGC via Fars · AP</div>
+  </div>
+
+  <div class="card">
+    <span class="num">6</span><span class="tag rep">REPORTED</span><span class="tag topic">48 OF 120</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#e9e2cd"/><rect x="48" y="20" width="82" height="18" fill="#cbbfa3"/><polygon points="43,20 89,8 135,20" fill="#8a6f4d"/><rect x="57" y="25" width="6" height="13" fill="#fbf8ef"/><rect x="72" y="25" width="6" height="13" fill="#fbf8ef"/><rect x="87" y="25" width="6" height="13" fill="#fbf8ef"/><rect x="102" y="25" width="6" height="13" fill="#fbf8ef"/><rect x="117" y="25" width="6" height="13" fill="#fbf8ef"/><circle cx="152" cy="10" r="6" fill="#f0b429"/><path d="M18 26 l6 6 l11 -11" stroke="#2e7d46" stroke-width="3.4" fill="none"/></svg>
+    <div class="kicker">Middle East · Jerusalem</div>
+    <h3>Eisenkot back on path to oust Netanyahu</h3>
+    <p><b>6</b> MKs from Bennett's faction defect and open talks with Eisenkot. His bloc: <b>48</b> of 120 seats; Netanyahu's <b>46</b>.</p>
+    <div class="srcline">Thu · Reuters</div>
+  </div>
+
+  <div class="card">
+    <span class="num">7</span><span class="tag con">CONFIRMED</span><span class="tag topic">STORM</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#dcebf2"/><ellipse cx="70" cy="9" rx="30" ry="7" fill="#9aa5b1"/><ellipse cx="130" cy="7" rx="28" ry="7" fill="#9aa5b1"/><path d="M48 18 l-4 8 M72 18 l-4 8 M96 18 l-4 8 M120 17 l-4 8 M144 17 l-4 8" stroke="#4d84a6" stroke-width="2"/><polygon points="20,34 32,22 44,34" fill="#b08954"/><polygon points="60,34 72,22 84,34" fill="#b08954"/><polygon points="100,34 112,22 124,34" fill="#b08954"/><path d="M0 37 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#4d84a6" stroke-width="2" fill="none"/></svg>
+    <div class="kicker">Middle East · Gaza</div>
+    <h3>Storm floods 20,000+ Gaza tents</h3>
+    <p>Heavy rain floods or wrecks <b>20,000+</b> tents; a <b>5-year-old</b> drowns; Nasser Hospital care stops.</p>
+    <div class="srcline">Thu · Reuters · AFP · AP</div>
+  </div>
+
+  <div class="card">
+    <span class="num">8</span><span class="tag con">CONFIRMED</span><span class="tag topic">SENATE</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#1c2b4a"/><rect x="70" y="14" width="38" height="20" rx="2" fill="#2e7d46"/><rect x="76" y="20" width="6" height="6" fill="#f0b429"/><rect x="86" y="20" width="6" height="6" fill="#f0b429"/><rect x="96" y="20" width="6" height="6" fill="#f0b429"/><path d="M89 6 v8 M85 10 h8" stroke="#f0b429" stroke-width="2"/><circle cx="150" cy="12" r="7" fill="#fbf8ef"/><rect x="20" y="28" width="60" height="6" fill="#c9a227"/><rect x="100" y="28" width="58" height="6" fill="#c9a227"/><text x="89" y="40" font-family="Arial" font-size="8" font-weight="bold" fill="#fbf8ef" text-anchor="middle">NVDA −3%</text></svg>
+    <div class="kicker">N. America · Washington, DC</div>
+    <h3>Huang testifies on China chip exports</h3>
+    <p>Huang testifies on chip exports to China; Nvidia's counsel tells a different story in private. Shares <b>−3%</b>.</p>
+    <div class="srcline">Thu · Reuters</div>
+  </div>
+
+  <div class="card">
+    <span class="num">9</span><span class="tag con">CONFIRMED</span><span class="tag topic">125 YEARS</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#e9e2cd"/><circle cx="89" cy="22" r="14" fill="#c9a227"/><circle cx="89" cy="22" r="10" fill="none" stroke="#8a6f4d" stroke-width="1.4"/><path d="M89 12 v20 M79 22 h20" stroke="#8a6f4d" stroke-width="1.6"/><path d="M74 8 l-8 -6 M104 8 l8 -6" stroke="#a52a12" stroke-width="2.4"/><path d="M20 34 h40 M118 34 h40" stroke="#8a6f4d" stroke-width="2"/><text x="89" y="40" font-family="Arial" font-size="8" font-weight="bold" fill="#191919" text-anchor="middle">PEACE PRIZE</text></svg>
+    <div class="kicker">Europe · Oslo, Norway</div>
+    <h3>Nobel Peace chair ousted — a first in 125 years</h3>
+    <p>Labour refuses to renominate Peace chair Frydnes — a first in <b>125</b> years. Theologian Sturla Stålsett succeeds him.</p>
+    <div class="srcline">Thu · AP · NRK · BBC</div>
+  </div>
+
+  <div class="card">
+    <span class="num">10</span><span class="tag off">OFFICIAL</span><span class="tag topic">M4.5 QUAKE</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#e9e2cd"/><rect x="6" y="18" width="13" height="20" fill="#9aa5b1"/><rect x="23" y="10" width="11" height="28" fill="#7d8894"/><rect x="145" y="14" width="12" height="24" fill="#9aa5b1"/><rect x="161" y="22" width="11" height="16" fill="#7d8894"/><polyline points="36,26 58,26 66,10 76,36 85,16 93,26 141,26" stroke="#a52a12" stroke-width="2.6" fill="none"/><path d="M0 38 h178" stroke="#8a7a5f" stroke-width="2"/></svg>
+    <div class="kicker">E. Asia · Kumamoto, Japan</div>
+    <h3>M4.5 shakes Kumamoto; shindo 4</h3>
+    <p><b>M4.5</b> hits Kumamoto at <b>04:01 UTC</b>, 10 km deep, shaking to intensity <b>4</b>; no tsunami warning. A M2.5 aftershock follows.</p>
+    <div class="srcline">Thu · JMA via Kyodo</div>
+  </div>
+
+  <div class="card">
+    <span class="num">11</span><span class="tag con">CONFIRMED</span><span class="tag topic">WED NIGHT</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#8aa873"/><rect x="6" y="6" width="166" height="30" fill="#7fa36b" stroke="#fbf8ef" stroke-width="1.4"/><line x1="89" y1="6" x2="89" y2="36" stroke="#fbf8ef" stroke-width="1.4"/><circle cx="89" cy="21" r="7" fill="none" stroke="#fbf8ef" stroke-width="1.4"/><circle cx="40" cy="21" r="8" fill="#fbf8ef" stroke="#333" stroke-width="1.2"/><path d="M40 15 v12 M35 18 q5 3 10 0 M35 24 q5 -3 10 0" stroke="#333" stroke-width="1" fill="none"/><circle cx="140" cy="12" r="5" fill="#f0b429"/></svg>
+    <div class="kicker">Europe · England</div>
+    <h3>City end winless run; Utd sink to 19th</h3>
+    <p>City <b>2–0</b> Leeds (Haaland's <b>100th</b> home goal); Arsenal <b>1–1</b> Brentford; Newcastle <b>2–1</b> Man Utd; Liverpool <b>2–1</b> at 90+5'.</p>
+    <div class="srcline">Wed night · Reuters · AA</div>
+  </div>
+
+  <div class="card">
+    <span class="num">12</span><span class="tag con">CONFIRMED</span><span class="tag topic">45 PTS</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#e9e2cd"/><rect x="120" y="8" width="34" height="4" fill="#a52a12"/><rect x="146" y="12" width="4" height="14" fill="#a52a12"/><rect x="146" y="12" width="12" height="10" fill="none" stroke="#a52a12" stroke-width="1.8"/><circle cx="52" cy="22" r="13" fill="#c96a2e"/><path d="M40 18 q12 4 24 0 M52 9 v26 M42 12 q10 10 20 0" stroke="#7d3c14" stroke-width="1.6" fill="none"/><path d="M0 38 h178" stroke="#8a7a5f" stroke-width="2"/><text x="100" y="40" font-family="Arial" font-size="8.5" font-weight="bold" fill="#191919">LAKERS 129–123</text></svg>
+    <div class="kicker">N. America · Los Angeles</div>
+    <h3>Dončić's 45-point triple-double lifts Lakers</h3>
+    <p>Lakers <b>129–123</b> Pelicans: Dončić <b>45-12-11</b>, his <b>91st</b> triple-double. 76ers <b>119–103</b> Nuggets, NBA-best <b>18–5</b>.</p>
+    <div class="srcline">Wed night US · AP</div>
+  </div>
+
+  <div class="card">
+    <span class="num">13</span><span class="tag con">CONFIRMED</span><span class="tag topic">WRAPPED</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#1c2b4a"/><path d="M40 14 a22 22 0 0 1 44 0" fill="none" stroke="#f0b429" stroke-width="3"/><rect x="34" y="14" width="10" height="16" rx="3" fill="#f0b429"/><rect x="80" y="14" width="10" height="16" rx="3" fill="#f0b429"/><path d="M120 30 v-14 l14 -3 v14" stroke="#fbf8ef" stroke-width="2" fill="none"/><circle cx="120" cy="30" r="3.4" fill="#fbf8ef"/><circle cx="134" cy="27" r="3.4" fill="#fbf8ef"/><text x="148" y="34" font-family="Arial" font-size="9" font-weight="bold" fill="#fbf8ef">19.5B</text></svg>
+    <div class="kicker">Global · Music</div>
+    <h3>Bad Bunny tops Spotify Wrapped a 5th time</h3>
+    <p>Bad Bunny tops Spotify a <b>5th</b> time — a record — with <b>19.5 billion</b> streams, no new music. Top album: <i>Debí Tirar Más Fotos</i>.</p>
+    <div class="srcline">Thu · Spotify via AP</div>
+  </div>
+
+  <div class="card">
+    <span class="num">14</span><span class="tag off">OFFICIAL</span><span class="tag topic">RANSOM BAN</span>
+    <svg width="178" height="34" viewBox="0 0 178 42"><rect width="178" height="42" fill="#e9e2cd"/><path d="M89 5 l15 5 v10 c0 10 -6 15 -15 17 c-9 -2 -15 -7 -15 -17 v-10 z" fill="#20518f"/><path d="M81 20 l6 6 l11 -12" stroke="#f0b429" stroke-width="2.8" fill="none"/><rect x="20" y="24" width="26" height="12" rx="2" fill="#cbbfa3"/><rect x="132" y="24" width="26" height="12" rx="2" fill="#cbbfa3"/><circle cx="33" cy="30" r="3" fill="#2e7d46"/><circle cx="145" cy="30" r="3" fill="#2e7d46"/></svg>
+    <div class="kicker">Europe · London, UK</div>
+    <h3>UK bans ransom payments for hospitals</h3>
+    <p>Britain bans ransom payments for hospitals, schools and councils; attacks reported in <b>72 hours</b>.</p>
+    <div class="srcline">09:43 UTC · GOV.UK · BBC</div>
+  </div>
+
+  <div class="card wide">
+    <span class="num">15</span><span class="tag con">CONFIRMED</span><span class="tag topic">177–65</span>
+    <svg width="372" height="34" viewBox="0 0 372 42"><rect width="372" height="42" fill="#e9e2cd"/><rect x="120" y="10" width="132" height="26" fill="#cbbfa3"/><polygon points="112,10 186,2 260,10" fill="#8a6f4d"/><rect x="150" y="18" width="8" height="18" fill="#fbf8ef"/><rect x="168" y="18" width="8" height="18" fill="#fbf8ef"/><rect x="186" y="18" width="8" height="18" fill="#fbf8ef"/><rect x="204" y="18" width="8" height="18" fill="#fbf8ef"/><rect x="222" y="18" width="8" height="18" fill="#fbf8ef"/><circle cx="330" cy="10" r="6" fill="#f0b429"/><path d="M30 26 l6 6 l12 -13" stroke="#2e7d46" stroke-width="3.4" fill="none"/><text x="300" y="36" font-family="Arial" font-size="9.5" font-weight="bold" fill="#191919">307 NEW SEATS</text></svg>
+    <div class="kicker">S. Asia · New Delhi, India</div>
+    <h3>India passes delimitation package, 307 new seats</h3>
+    <p>The Rajya Sabha passes three delimitation and women's-reservation bills <b>177–65</b>; Parliament approves the package: <b>307</b> new Lok Sabha seats, delimitation frozen until <b>2051</b>. Three of four RJD Lok Sabha MPs reportedly cross-vote.</p>
+    <div class="srcline">Thu · Mathrubhumi · AP</div>
+  </div>
+
+</div>
+
+<div class="also">
+  <div class="secttl">ALSO ON THURSDAY 3 DECEMBER <span class="hint">— 43 more stories, each with its source</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="it"><b class="n">16</b>Paris — Denmark, France sign nuclear pact · Reuters</div>
+      <div class="it"><b class="n">17</b>EU tightens Schengen visas for Russians · Open Chronicle</div>
+      <div class="it"><b class="n">18</b>Brussels — Meta faces EU findings over scam ads · EC</div>
+      <div class="it"><b class="n">19</b>Google launches Gemini 4 Live, replies in 0.39s · Google</div>
+      <div class="it"><b class="n">20</b>Salesforce −10% on weak Q4 guidance · markets</div>
+      <div class="it"><b class="n">21</b>ChatGPT Plus gets always-on agents · OpenAI</div>
+      <div class="it"><b class="n">22</b>Instagram to stop pushing unlabeled AI posts · Meta</div>
+      <div class="it"><b class="n">23</b>Anthropic claims maths breakthrough with Claude · AI Daily</div>
+      <div class="it"><b class="n">24</b>Perplexity: AI agents attacked it for 2 weeks · Perplexity</div>
+      <div class="it"><b class="n">25</b>US Treasury cuts UBL UAE branch off US dollars · Treasury</div>
+      <div class="it"><b class="n">26</b>US Army review: radar missed drone in Kuwait attack · AP</div>
+    </div>
+    <div class="col">
+      <div class="it"><b class="n">27</b>Nvidia chips trained Iran satellite AI, papers say · CNBC</div>
+      <div class="it"><b class="n">28</b>Trump: Syria eligible for US military aid · Fed. Register</div>
+      <div class="it"><b class="n">29</b>US warns citizens in Saudi, Bahrain, Kuwait · US embassies</div>
+      <div class="it"><b class="n">30</b>Houthi claim Saudi camp strike, 4 Syrians dead · AFP</div>
+      <div class="it"><b class="n">31</b>Yemen strikes: 2 killed near Sanaa · AP</div>
+      <div class="it"><b class="n">32</b>Lebanon: Hezbollah supporters clash in Beirut · Reuters</div>
+      <div class="it"><b class="n">33</b>Israel: 2 Hamas commanders killed · IDF</div>
+      <div class="it"><b class="n">34</b>Gaza toll: 74,808 dead since Oct 2023 · Gaza health ministry</div>
+      <div class="it"><b class="n">35</b>Nigeria: 52+ killed in Borgu attacks · reports</div>
+      <div class="it"><b class="n">36</b>Soyuz launches satellite from Plesetsk · RIA</div>
+      <div class="it"><b class="n">37</b>Russia claims 1,762 Ukrainian drones downed · Izvestia</div>
+    </div>
+    <div class="col">
+      <div class="it"><b class="n">38</b>Poland plans 500,000-strong army · reports</div>
+      <div class="it"><b class="n">39</b>Russia flu cases double in a week · Rospotrebnadzor</div>
+      <div class="it"><b class="n">40</b>UK &amp; France reject Kaliningrad transcript · reports</div>
+      <div class="it"><b class="n">41</b>SCOTUS sceptical of AR-15 bans (2 Dec) · AP</div>
+      <div class="it"><b class="n">42</b>Senate passes Epstein files bill (2 Dec) · Reuters</div>
+      <div class="it"><b class="n">43</b>Canada cyberattack "contained" (2 Dec) · reports</div>
+      <div class="it"><b class="n">44</b>MLB lockout begins (2 Dec) · AP</div>
+      <div class="it"><b class="n">45</b>Ford recalls 704,152 SUVs (2 Dec) · NHTSA</div>
+      <div class="it"><b class="n">46</b>Trump asks allies about Hegseth replacement · WaPo</div>
+      <div class="it"><b class="n">47</b>Nikkei +1.6% to 61,609.90 · AP</div>
+      <div class="it"><b class="n">48</b>Sterling at 20-month low; UK services PMI 53.3 · Reuters</div>
+    </div>
+    <div class="col">
+      <div class="it"><b class="n">49</b>Gold +1.9%, silver +3.5% · Reuters</div>
+      <div class="it"><b class="n">50</b>Fed: 25bp hike next week fully priced · Reuters</div>
+      <div class="it"><b class="n">51</b>LaLiga: Real Madrid 4-0, Barça 2-1 Atlético (2 Dec) · Reuters</div>
+      <div class="it"><b class="n">52</b>DFB-Pokal: Frankfurt knock out Dortmund 5-2 (2 Dec) · reports</div>
+      <div class="it"><b class="n">53</b>NBA: Pistons, Celtics, Magic, Bucks, Pacers win (2 Dec) · AP</div>
+      <div class="it"><b class="n">54</b>NHL: Lightning, Penguins, Mammoth win (2 Dec) · reports</div>
+      <div class="it"><b class="n">55</b>Quakes: Easter Island M5.6, Tonga M4.9, Mexico M4.8 · USGS</div>
+      <div class="it"><b class="n">56</b>LA quake M4.0 off Manhattan Beach, 20:05 UTC · USGS</div>
+      <div class="it"><b class="n">57</b>FAO: farm output +62% since 2000; 645m still hungry · FAO</div>
+      <div class="it"><b class="n">58</b>WMO: El Niño strongest since 1950 · WMO</div>
+    </div>
+  </div>
+</div>
+
+<div class="datecheck"><b>DATE CHECK —</b> other days' news, left out: Spain election (29 Nov) · Qatar GP (29 Nov) · Davis Cup (29 Nov) · Kunar blast (28 Nov) · Gaza MSF killings (27 Nov) · LA M5.0 quake (Sat 29 Nov) · Kumamoto M7.1 (July 2026) · Spotify Wrapped announced 2 Dec · Nobel chair decision 2 Dec · SCOTUS AR-15 arguments 2 Dec · Senate Epstein vote 2 Dec · MLB lockout 2 Dec · Ford recall 2 Dec · PL, LaLiga, NBA, NHL games played Wed 2 Dec — the 2 Dec items above are in only as "reported today", labelled with their date.</div>
+
+<div class="footer">
+  <div class="lg"><b>LABELS</b> — <b>OFFICIAL</b> an authority's word · <b>CONFIRMED</b> 2+ outlets · <b>REPORTED</b> witnesses or one outlet · <b>CLAIM</b> one side, unverified</div>
+  <div>≈ approx. time · all art drawn for this page</div>
+</div>
+
+<script>
+// Dot-matrix world map (stylised), drawn from land spans [row, startCol, endCol] on an 88x39 grid.
+const SPANS = {
+0:[[9,13],[16,20],[28,32],[48,60],[64,78]], 1:[[2,8],[10,24],[28,34],[46,80]],
+2:[[3,9],[11,25],[29,33],[44,80]], 3:[[10,24],[42,80]], 4:[[10,23],[41,50],[51,80]],
+5:[[10,24],[40,49],[50,79]], 6:[[10,24],[40,48],[50,78]], 7:[[11,24],[40,47],[50,77]],
+8:[[11,23],[40,47],[52,75],[76,77]], 9:[[11,23],[38,52],[55,74],[76,76]],
+10:[[11,22],[37,53],[54,73]], 11:[[11,21],[37,53],[57,62],[63,72]],
+12:[[12,18],[38,52],[58,62],[64,70],[71,76]], 13:[[13,16],[38,51],[59,61],[64,69],[67,78]],
+14:[[25,31],[38,51],[66,79]], 15:[[25,32],[39,50],[68,80]], 16:[[26,32],[39,50],[70,78]],
+17:[[26,32],[40,49],[69,79]], 18:[[26,31],[40,49],[69,79]], 19:[[27,31],[41,48],[70,78]],
+20:[[27,31],[41,48],[70,78]], 21:[[27,30],[41,47],[71,77]], 22:[[27,30],[42,47],[71,77]],
+23:[[27,30],[42,46],[48,48],[72,76]], 24:[[27,29],[42,46],[48,49],[72,76]],
+25:[[27,29],[43,45],[48,49]], 26:[[27,29],[43,45],[48,49]], 27:[[27,29],[43,44],[48,48]],
+28:[[27,28],[48,48]], 29:[[27,28],[83,84]], 30:[[27,28],[83,83]], 31:[[27,27]], 32:[[27,27]], 33:[[27,27]]
+};
+const cv = document.getElementById('map'), ctx = cv.getContext('2d');
+ctx.fillStyle = '#c4b795'; ctx.scale(1, 140/196);
+for (const r in SPANS) for (const [s,e] of SPANS[r]) for (let c=s;c<=e;c++){
+  ctx.beginPath(); ctx.arc((c+0.5)*5, (r*1+0.5)*5, 1.7, 0, 7); ctx.fill();
+}
+// Numbered pins over the map (pixel positions match the grid's lon/lat mapping).
+const PINS = [
+  [1,78,38,'hot'],[2,256,20,'hot'],[3,330,52,''],[4,234,26,''],[5,288,57,'hot'],
+  [6,258,52,''],[7,262,58,''],[8,72,42,''],[9,232,12,''],[10,384,48,''],
+  [11,226,18,''],[12,58,45,''],[13,240,14,''],[14,232,26,''],[15,318,48,'']
+];
+const wrap = document.getElementById('mapwrap');
+for (const [n,x,y,cls] of PINS){
+  const d = document.createElement('div');
+  d.className = 'pin ' + cls; d.textContent = n;
+  d.style.left = x+'px'; d.style.top = y+'px';
+  wrap.appendChild(d);
+}
+</script>
+</body>
+</html>
