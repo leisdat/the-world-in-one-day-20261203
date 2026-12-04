@@ -1,7 +1,7 @@
 // The World in One Day — Thursday 3 December 2026 (news-image-20261203).
 //
 // One square newspaper page summing up the world's news of Thursday
-// 3 December 2026: 55 stories, 13 regions, 15 hand-drawn scenes.
+// 3 December 2026: 60 stories, 13 regions, 15 hand-drawn scenes.
 // The page lives in this repository as index.html; render.py turns it
 // into entry.png (1024x1024, under 1 MiB) once, and the PNG is committed
 // beside this file. This program's only job is to prove the committed
